@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 主背景：柔和的薄荷绿灰 */
+    --background: 150 20% 97%;
+    --foreground: 200 25% 14%;
+
+    /* 卡片：纯白，带柔和阴影 */
+    --card: 0 0% 100%;
+    --card-foreground: 200 25% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 25% 14%;
+
+    /* 主色：清新的青绿色 */
+    --primary: 162 63% 41%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 162 72% 56%;
+
+    /* 次要色：淡青绿 */
+    --secondary: 160 30% 94%;
+    --secondary-foreground: 162 63% 30%;
+
+    /* 静音色 */
+    --muted: 150 15% 93%;
+    --muted-foreground: 200 10% 46%;
+
+    /* 强调色：温暖的珊瑚橙 */
+    --accent: 24 90% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    /* 危险色：柔和红 */
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* 边框与输入 */
+    --border: 160 18% 88%;
+    --input: 160 18% 88%;
+    --ring: 162 63% 41%;
+    --radius: 0.75rem;
+
+    /* 番茄钟专用色 */
+    --timer-work: 162 63% 41%;
+    --timer-break: 24 90% 58%;
+    --timer-ring: 160 30% 90%;
+
+    /* 成功色 */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* 警告色 */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* 渐变 */
+    --gradient-primary: linear-gradient(135deg, hsl(162 63% 41%), hsl(162 72% 56%));
+    --gradient-accent: linear-gradient(135deg, hsl(24 90% 58%), hsl(38 92% 60%));
+    --gradient-page: linear-gradient(180deg, hsl(150 20% 97%), hsl(160 25% 94%));
+
+    /* 阴影 */
+    --shadow-card: 0 1px 3px hsl(200 25% 14% / 0.04), 0 4px 12px hsl(200 25% 14% / 0.06);
+    --shadow-card-hover: 0 4px 12px hsl(200 25% 14% / 0.06), 0 8px 24px hsl(200 25% 14% / 0.08);
+    --shadow-primary: 0 4px 16px hsl(162 63% 41% / 0.3);
+    --shadow-accent: 0 4px 16px hsl(24 90% 58% / 0.3);
+
+    /* 过渡 */
+    --transition-base: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+    background: var(--gradient-page);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* 卡片悬浮效果 */
+  .card-hover {
+    box-shadow: var(--shadow-card);
+    transition: var(--transition-smooth);
+  }
+  .card-hover:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+
+  /* 圆形计时器进度条 */
+  .timer-circle {
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+  }
+  .timer-circle-track {
+    stroke: hsl(var(--timer-ring));
+    fill: none;
+  }
+  .timer-circle-progress {
+    fill: none;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;
+  }
+
+  /* 按钮渐变效果 */
+  .btn-gradient-primary {
+    background: var(--gradient-primary);
+    box-shadow: var(--shadow-primary);
+    transition: var(--transition-smooth);
+  }
+  .btn-gradient-primary:hover {
+    box-shadow: 0 6px 24px hsl(162 63% 41% / 0.4);
+    transform: translateY(-1px);
+  }
+  .btn-gradient-primary:active {
+    transform: translateY(0);
+  }
+
+  .btn-gradient-accent {
+    background: var(--gradient-accent);
+    box-shadow: var(--shadow-accent);
+    transition: var(--transition-smooth);
+  }
+  .btn-gradient-accent:hover {
+    box-shadow: 0 6px 24px hsl(24 90% 58% / 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* 任务完成划线动画 */
+  .task-completed {
+    text-decoration: line-through;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* 统计数字动画 */
+  .stat-number {
+    font-variant-numeric: tabular-nums;
+  }
+}
